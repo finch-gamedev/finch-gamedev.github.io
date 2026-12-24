@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.12"><meta name="description" content="A tool that runs on your own computer for Taiwan stock records, backtesting and paper trading. An online demo uses synthetic data."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://finch-gamedev.github.io/en/projects/chives/"><link rel="alternate" type="application/rss+xml" title="finch blog" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap"><meta property="og:title" content="chives"><meta property="og:description" content="A tool that runs on your own computer for Taiwan stock records, backtesting and paper trading. An online demo uses synthetic data."><meta property="og:type" content="website"><meta property="og:url" content="https://finch-gamedev.github.io/en/projects/chives/"><title>chives</title><script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.Chu2mqjK.css"></head> <body> <header class="border-b border-border"> <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4"> <a href="/en/" class="font-bold no-underline hover:bg-transparent hover:text-fg">
+finch<span class="cursor"></span> </a> <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"> <a href="/en/about" class="no-underline px-1 hover:bg-fg hover:text-bg"> About </a><a href="/en/projects" class="no-underline px-1 bg-fg text-bg"> Projects </a><a href="/en/blog" class="no-underline px-1 hover:bg-fg hover:text-bg"> Blog </a> <span class="text-muted">|</span> <div class="flex items-center gap-1">   <a href="/projects/chives" class="no-underline px-1">zh</a>  <span class="text-muted">/</span> <span class="bg-fg text-bg px-1">en</span>  </div> <button id="theme-toggle" type="button" aria-label="toggle theme" class="cursor-pointer border-0 bg-transparent px-1 font-mono text-fg hover:bg-fg hover:text-bg"> <span class="dark:hidden">[light]</span> <span class="hidden dark:inline">[dark]</span> </button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);localStorage.setItem(`theme`,e?`dark`:`light`)});</script> </nav> </div> </header> <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">  <a href="/en/projects" class="text-sm no-underline text-muted hover:bg-fg hover:text-bg"> ← back </a> <article class="prose-mono mt-6"> <header class="mb-6 border-b border-border pb-4"> <h1 class="text-2xl font-bold">chives</h1> <p class="mt-2 text-muted">A tool that runs on your own computer for Taiwan stock records, backtesting and paper trading. An online demo uses synthetic data.</p> <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs"> <dt class="text-muted">date</dt> <dd> <time datetime="2026-11-20T00:00:00.000Z">11/20/2026</time> </dd>  <dt class="text-muted">tags</dt> <dd>#tool #web #python #fastapi #react #typescript</dd>    <dt class="text-muted">Project link</dt> <dd><a href="https://chives-demo.netlify.app/" target="_blank" rel="noopener noreferrer">https://chives-demo.netlify.app/</a></dd>  </dl> </header>   <p>I made chives to find out whether a trading idea holds up. It brings account records, strategy research and paper trading together in a tool that runs on your own computer.</p>
+<p>It’s for recording and research; it doesn’t place orders through a broker or recommend stocks. You can explore the <a href="https://chives-demo.netlify.app/">online demo</a> without signing in. Its market and account data are synthetic.</p>
+<h2 id="trying-not-to-fool-myself">Trying not to fool myself</h2>
+<p>My main concern with backtesting is that a rule may simply fit past market data. I split the research process into research, validation and held-out periods, with parameter sensitivity comparisons. Once the settings are frozen, there’s a single held-out test.</p>
+<p>That gives changes and checks a clear order, reducing the temptation to keep tuning parameters after seeing the test results.</p>
+<h2 id="from-account-records-to-paper-trading">From account records to paper trading</h2>
+<ul>
+<li><strong>Reconciliation</strong>: bring together trades, cost basis and P&amp;L from several accounts, and check them against broker statements.</li>
+<li><strong>Data checks</strong>: import dividend-adjusted daily bars and use official delisting and ex-rights lists to check for gaps.</li>
+<li><strong>Paper trading</strong>: apply a researched rule to later market data and observe its simulated performance.</li>
+<li><strong>Guidance</strong>: step-by-step tours, a glossary and a learning centre explain the workflow to first-time users.</li>
+</ul>
+<h2 id="local-use-and-a-separate-demo">Local use and a separate demo</h2>
+<p>Account records and research results are personal, so the full app runs locally and stores data on the user’s computer. It includes a double-click launcher and in-app updates.</p>
+<p>To let others try it, I made a separate static demo. The backend runs against a synthetic market, its responses are recorded, and a static site reproduces the interactions. The demo needs no running backend and doesn’t connect to brokers or external market data services. A scan checks for real accounts, tokens or personal data before publishing.</p>
+<h2 id="screenshots">Screenshots</h2>
+<p>These screenshots show the demo with synthetic data. The interface is in Traditional Chinese.</p>
+<p><img alt="Ledger overview" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/ledger.DN8Q1gvI_19sJaR.webp">
+<em>Account P&amp;L, position values and fees, with individual holdings below.</em></p>
+<p><img alt="Backtest equity curve" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/backtest-curve.DHuTinXr_2uY1BY.webp">
+<em>Backtest results alongside equal-weight buy-and-hold and equal-weight monthly investing, with the daily stock allocation below.</em></p>
+<p><img alt="Staged research" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/staged-research.DRynaWsn_Z2qA0mX.webp">
+<em>Research, validation, frozen settings and a held-out test, followed by a written conclusion.</em></p>
+<h2 id="development">Development</h2>
+<p>I defined the requirements, planned the research workflow and features, and checked the results. Staged testing and keeping data local were my main priorities. Most of the code was written by Claude Code.</p>
+<ul>
+<li>Python, FastAPI and SQLAlchemy backend with SQLite storage</li>
+<li>React + TypeScript + Vite frontend</li>
+<li>30+ Playwright browser suites covering each page at desktop and mobile widths</li>
+</ul>
+  </article> <nav class="mt-12 flex justify-between border-t border-border pt-4 text-sm"> <a href="/en/projects" class="no-underline text-muted hover:bg-fg hover:text-bg"> ← back </a> <a href="#" class="no-underline text-muted hover:bg-fg hover:text-bg"> ↑ back to top </a> </nav>  </main> <footer class="mt-auto border-t border-border"> <div class="mx-auto flex max-w-3xl flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:justify-between"> <span>© 2026 finch</span> <a href="/en/support" class="underline underline-offset-2 hover:bg-fg hover:text-bg">Support</a> <span>built with Astro</span> </div> </footer> </body> </html>

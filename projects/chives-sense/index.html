@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.12"><meta name="description" content="讓 AI 每天開盤前預測台股、美股各 5 檔的漲跌，收盤後自動對答案，並公開記錄它到底準不準。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://finch-gamedev.github.io/projects/chives-sense/"><link rel="alternate" type="application/rss+xml" title="finch blog" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap"><meta property="og:title" content="AI 股市風向紀錄 chives-sense"><meta property="og:description" content="讓 AI 每天開盤前預測台股、美股各 5 檔的漲跌，收盤後自動對答案，並公開記錄它到底準不準。"><meta property="og:type" content="website"><meta property="og:url" content="https://finch-gamedev.github.io/projects/chives-sense/"><title>AI 股市風向紀錄 chives-sense</title><script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.Chu2mqjK.css"></head> <body> <header class="border-b border-border"> <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4"> <a href="/" class="font-bold no-underline hover:bg-transparent hover:text-fg">
+finch<span class="cursor"></span> </a> <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"> <a href="/about" class="no-underline px-1 hover:bg-fg hover:text-bg"> 關於 </a><a href="/projects" class="no-underline px-1 bg-fg text-bg"> 作品 </a><a href="/blog" class="no-underline px-1 hover:bg-fg hover:text-bg"> 部落格 </a> <span class="text-muted">|</span> <div class="flex items-center gap-1">   <span class="bg-fg text-bg px-1">zh</span>  <span class="text-muted">/</span> <a href="/en/projects/chives-sense/" class="no-underline px-1">en</a>  </div> <button id="theme-toggle" type="button" aria-label="切換主題" class="cursor-pointer border-0 bg-transparent px-1 font-mono text-fg hover:bg-fg hover:text-bg"> <span class="dark:hidden">[light]</span> <span class="hidden dark:inline">[dark]</span> </button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);localStorage.setItem(`theme`,e?`dark`:`light`)});</script> </nav> </div> </header> <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">  <a href="/projects" class="text-sm no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <article class="prose-mono mt-6"> <header class="mb-6 border-b border-border pb-4"> <h1 class="text-2xl font-bold">AI 股市風向紀錄 chives-sense</h1> <p class="mt-2 text-muted">讓 AI 每天開盤前預測台股、美股各 5 檔的漲跌，收盤後自動對答案，並公開記錄它到底準不準。</p> <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs"> <dt class="text-muted">日期</dt> <dd> <time datetime="2026-12-23T00:00:00.000Z">2026/12/23</time> </dd>  <dt class="text-muted">標籤</dt> <dd>#tool #ai #python #claude-code</dd>    <dt class="text-muted">專案連結</dt> <dd><a href="https://chives-sense.pages.dev/" target="_blank" rel="noopener noreferrer">https://chives-sense.pages.dev/</a></dd>  </dl> </header>   <p>常常看到「AI 預測股市」的說法，但很少有人把每一次的預測都留下來，事後一筆一筆對答案。所以我做了 chives-sense：每個交易日開盤前，讓 AI 讀新聞、判斷市場風向，挑出台股、美股各 5 檔，預測它們收盤時會漲跌多少；收盤後程式自動對答案，結果放在公開的<a href="https://chives-sense.pages.dev/">績效頁</a>。</p>
+<p>這是個人實驗紀錄，不推薦股票，也不提供投資建議。預測只在收盤、對完答案後才公開，看的人沒辦法照著買賣。</p>
+<h2 id="先確保紀錄是誠實的">先確保紀錄是誠實的</h2>
+<p>只公開猜中的、或事後偷偷改預測，結果就沒有意義。因此每一筆預測都在開盤前 commit 到 Git，並用 OpenTimestamps 記錄時間；對答案時，台股用證交所和櫃買中心的官方收盤資料，美股用 Yahoo Finance 的收盤價。抓不到資料的日子整天作廢，不會偷偷跳過。</p>
+<h2 id="ai-真的比亂猜好嗎">AI 真的比亂猜好嗎</h2>
+<p>光看命中率看不出 AI 有沒有本事：大盤一路上漲時，「永遠猜漲」也能猜中一大半。所以同一批股票會跟 4 種簡單的猜法比較，包括永遠猜漲、猜跟前一天一樣、永遠猜 0 和隨機猜。AI 要同時贏過全部，才算有預測能力。</p>
+<h2 id="每天自己跑">每天自己跑</h2>
+<ul>
+<li><strong>預測</strong>：用 Claude Code 的 skill 搜尋新聞、挑股票、寫理由，交給程式檢查格式和漲跌停範圍後存檔，再寄中英文兩封信給自己。</li>
+<li><strong>對答案</strong>：收盤後抓官方收盤價，計算方向命中和誤差，更新績效頁。</li>
+<li><strong>兩邊備援</strong>：本機和雲端都排了時間，兩邊會先在 GitHub 上「認領」當天的工作，避免重複預測；其中一邊停了，另一邊會接手。</li>
+</ul>
+<h2 id="畫面">畫面</h2>
+<p>以下畫面使用測試資料，不是真實的預測結果；股票名稱和理由都是範例。</p>
+<p><img alt="最新結果" loading="lazy" decoding="async" width="1280" height="522" src="/_astro/picks-zh.DgeSU7oY_d7uLY.webp">
+<em>最近一個對完答案的交易日：5 檔的預測漲跌、實際漲跌、有沒有猜中和理由。</em></p>
+<p><img alt="總覽、跟比較基準對照與趨勢" loading="lazy" decoding="async" width="1280" height="1103" src="/_astro/overview-zh.C4Eec1X8_20xXmA.webp">
+<em>近 30 個交易日的命中率與誤差，和 4 種比較基準並排；下方是滾動命中率的趨勢。</em></p>
+<p><img alt="歷史紀錄" loading="lazy" decoding="async" width="1280" height="764" src="/_astro/history-zh.BTzHxpqh_ZCmdnj.webp">
+<em>每個交易日的對答案結果，點一列可以看當天 5 檔的預測、理由和實際漲跌。</em></p>
+<h2 id="開發方式">開發方式</h2>
+<p>我負責決定規則（怎麼對答案、怎麼防止事後修改、公開到什麼程度），並驗收成果。程式碼主要由 Claude Code 撰寫。</p>
+<ul>
+<li>Python 3.12，紀錄存成 JSON 放在 Git，統計時重建 SQLite</li>
+<li>績效頁是不用框架的靜態網頁，部署在 Cloudflare Pages</li>
+<li>本機用 launchd 排程，雲端用 Claude Code 的雲端排程任務</li>
+<li>用 headless Chrome 實際操作績效頁，在電腦、平板、手機與中英文下自動檢查版面</li>
+</ul>
+  </article> <nav class="mt-12 flex justify-between border-t border-border pt-4 text-sm"> <a href="/projects" class="no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <a href="#" class="no-underline text-muted hover:bg-fg hover:text-bg"> ↑ 回到頂端 </a> </nav>  </main> <footer class="mt-auto border-t border-border"> <div class="mx-auto flex max-w-3xl flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:justify-between"> <span>© 2026 finch</span> <a href="/support" class="underline underline-offset-2 hover:bg-fg hover:text-bg">贊助</a> <span>built with Astro</span> </div> </footer> </body> </html>

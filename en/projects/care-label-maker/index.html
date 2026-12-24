@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.12"><meta name="description" content="A browser tool for making small batches of clothing care labels. Combine symbols and text, then print or export to PDF."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://finch-gamedev.github.io/en/projects/care-label-maker/"><link rel="alternate" type="application/rss+xml" title="finch blog" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap"><meta property="og:title" content="Care Label Maker"><meta property="og:description" content="A browser tool for making small batches of clothing care labels. Combine symbols and text, then print or export to PDF."><meta property="og:type" content="website"><meta property="og:url" content="https://finch-gamedev.github.io/en/projects/care-label-maker/"><title>Care Label Maker</title><script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.Chu2mqjK.css"></head> <body> <header class="border-b border-border"> <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4"> <a href="/en/" class="font-bold no-underline hover:bg-transparent hover:text-fg">
+finch<span class="cursor"></span> </a> <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"> <a href="/en/about" class="no-underline px-1 hover:bg-fg hover:text-bg"> About </a><a href="/en/projects" class="no-underline px-1 bg-fg text-bg"> Projects </a><a href="/en/blog" class="no-underline px-1 hover:bg-fg hover:text-bg"> Blog </a> <span class="text-muted">|</span> <div class="flex items-center gap-1">   <a href="/projects/care-label-maker" class="no-underline px-1">zh</a>  <span class="text-muted">/</span> <span class="bg-fg text-bg px-1">en</span>  </div> <button id="theme-toggle" type="button" aria-label="toggle theme" class="cursor-pointer border-0 bg-transparent px-1 font-mono text-fg hover:bg-fg hover:text-bg"> <span class="dark:hidden">[light]</span> <span class="hidden dark:inline">[dark]</span> </button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);localStorage.setItem(`theme`,e?`dark`:`light`)});</script> </nav> </div> </header> <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">  <a href="/en/projects" class="text-sm no-underline text-muted hover:bg-fg hover:text-bg"> ← back </a> <article class="prose-mono mt-6"> <header class="mb-6 border-b border-border pb-4"> <h1 class="text-2xl font-bold">Care Label Maker</h1> <p class="mt-2 text-muted">A browser tool for making small batches of clothing care labels. Combine symbols and text, then print or export to PDF.</p> <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs"> <dt class="text-muted">date</dt> <dd> <time datetime="2026-05-26T00:00:00.000Z">05/26/2026</time> </dd>  <dt class="text-muted">tags</dt> <dd>#tool #web #react #typescript</dd>    <dt class="text-muted">Project link</dt> <dd><a href="https://care-label-maker.finch-gamedev.workers.dev/" target="_blank" rel="noopener noreferrer">https://care-label-maker.finch-gamedev.workers.dev/</a></dd>  </dl> </header>   <p>A friend runs a clothing shop on Shopee and needs care labels for the garments. Ordering small batches was expensive, and assembling symbols in a design app took time, so I made a browser tool for choosing symbols, laying out labels and printing them.</p>
+<p>Small brands and makers can use it too. There’s nothing to install and no account to create; edits are saved in the browser. The interface supports Traditional Chinese and English.</p>
+<h2 id="start-with-the-printed-label">Start with the printed label</h2>
+<p>These labels end up on paper, so I wanted the preview, printing and PDF export to keep the same layout. From the start, I chose a single SVG source with dimensions in millimetres for all three outputs, so layout changes carry through to each one.</p>
+<p>Care symbols are generated from base shapes and modifiers, keeping line weights consistent and making details easy to inspect at a larger scale.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul>
+<li>Offers 61 ISO 3758 care symbols across washing, bleaching, drying, ironing and professional care.</li>
+<li>Lets you combine and reorder brand text, fabric information and symbol blocks. Labels grow taller when symbols need more space.</li>
+<li>Arranges labels on A4, Letter or roll label stock at a chosen size, ready to print or export to PDF.</li>
+</ul>
+<h2 id="screenshots">Screenshots</h2>
+<p>The interface is shown in Traditional Chinese; it can be switched to English.</p>
+<p><img alt="Main screen" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/editor.qFsRaAfd_113vYc.webp">
+<em>Choose symbols on the left, preview the sheet in the middle, and edit text and dimensions on the right.</em></p>
+<p><img alt="Zoomed preview" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/preview-zoom.CkUx1GFJ_No03A.webp">
+<em>Zoom in to check symbols and layout. Dashed lines mark where to cut.</em></p>
+<h2 id="development">Development</h2>
+<p>I defined the requirements, planned features and checked the results, including the decision to use one SVG source for all three outputs. Most of the code was written by Claude Code.</p>
+<ul>
+<li>React + TypeScript + Vite, fully client-side, deployed on Cloudflare Workers</li>
+<li>PDF export with svg2pdf.js and jsPDF</li>
+<li>Zustand for editing state, with localStorage for persistence</li>
+</ul>
+  </article> <nav class="mt-12 flex justify-between border-t border-border pt-4 text-sm"> <a href="/en/projects" class="no-underline text-muted hover:bg-fg hover:text-bg"> ← back </a> <a href="#" class="no-underline text-muted hover:bg-fg hover:text-bg"> ↑ back to top </a> </nav>  </main> <footer class="mt-auto border-t border-border"> <div class="mx-auto flex max-w-3xl flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:justify-between"> <span>© 2026 finch</span> <a href="/en/support" class="underline underline-offset-2 hover:bg-fg hover:text-bg">Support</a> <span>built with Astro</span> </div> </footer> </body> </html>

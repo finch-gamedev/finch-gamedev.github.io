@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.12"><meta name="description" content="在本機管理台股帳務、回測策略與模擬交易的工具，附有使用合成資料的線上展示版。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://finch-gamedev.github.io/projects/chives/"><link rel="alternate" type="application/rss+xml" title="finch blog" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap"><meta property="og:title" content="交易工作台 chives"><meta property="og:description" content="在本機管理台股帳務、回測策略與模擬交易的工具，附有使用合成資料的線上展示版。"><meta property="og:type" content="website"><meta property="og:url" content="https://finch-gamedev.github.io/projects/chives/"><title>交易工作台 chives</title><script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.Chu2mqjK.css"></head> <body> <header class="border-b border-border"> <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4"> <a href="/" class="font-bold no-underline hover:bg-transparent hover:text-fg">
+finch<span class="cursor"></span> </a> <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"> <a href="/about" class="no-underline px-1 hover:bg-fg hover:text-bg"> 關於 </a><a href="/projects" class="no-underline px-1 bg-fg text-bg"> 作品 </a><a href="/blog" class="no-underline px-1 hover:bg-fg hover:text-bg"> 部落格 </a> <span class="text-muted">|</span> <div class="flex items-center gap-1">   <span class="bg-fg text-bg px-1">zh</span>  <span class="text-muted">/</span> <a href="/en/projects/chives/" class="no-underline px-1">en</a>  </div> <button id="theme-toggle" type="button" aria-label="切換主題" class="cursor-pointer border-0 bg-transparent px-1 font-mono text-fg hover:bg-fg hover:text-bg"> <span class="dark:hidden">[light]</span> <span class="hidden dark:inline">[dark]</span> </button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);localStorage.setItem(`theme`,e?`dark`:`light`)});</script> </nav> </div> </header> <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">  <a href="/projects" class="text-sm no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <article class="prose-mono mt-6"> <header class="mb-6 border-b border-border pb-4"> <h1 class="text-2xl font-bold">交易工作台 chives</h1> <p class="mt-2 text-muted">在本機管理台股帳務、回測策略與模擬交易的工具，附有使用合成資料的線上展示版。</p> <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs"> <dt class="text-muted">日期</dt> <dd> <time datetime="2026-11-20T00:00:00.000Z">2026/11/20</time> </dd>  <dt class="text-muted">標籤</dt> <dd>#tool #web #python #fastapi #react #typescript</dd>    <dt class="text-muted">專案連結</dt> <dd><a href="https://chives-demo.netlify.app/" target="_blank" rel="noopener noreferrer">https://chives-demo.netlify.app/</a></dd>  </dl> </header>   <p>我想知道一個交易想法到底有沒有用，因此做了 chives。它把多券商帳務、策略研究與模擬交易整理進同一個本機工具。</p>
+<p>它用來記錄和研究，不串接券商下單，也不推薦股票。可以先開啟<a href="https://chives-demo.netlify.app/">線上展示版</a>看看操作方式；展示內容使用合成行情與帳戶資料，不需要登入。</p>
+<h2 id="研究時先想辦法不要騙自己">研究時，先想辦法不要騙自己</h2>
+<p>回測最容易讓我擔心的是：規則可能只是剛好符合過去的行情。因此我把研究流程分成研究、驗證與保留測試三段，搭配參數敏感度比較；設定凍結後，再進行一次保留測試。</p>
+<p>這個流程讓每次調整規則和檢驗結果有明確的順序，減少看到測試結果後又回頭調參的機會。</p>
+<h2 id="從帳務到模擬交易">從帳務到模擬交易</h2>
+<ul>
+<li><strong>帳務核對</strong>：彙整多個券商帳戶的成交、成本與損益，逐筆對照券商對帳單。</li>
+<li><strong>資料檢查</strong>：匯入已還原除權息的台股日線，搭配交易所的終止上市與除權息清單檢查缺漏。</li>
+<li><strong>紙上交易</strong>：把研究過的規則用在後續行情上，觀察模擬交易的表現。</li>
+<li><strong>操作引導</strong>：提供逐步導覽、名詞說明與學習中心，協助第一次使用的人理解流程。</li>
+</ul>
+<h2 id="本機使用另外製作展示版">本機使用，另外製作展示版</h2>
+<p>帳務和研究結果都很私人，所以正式工具在本機執行，資料保存在自己的電腦上，並提供雙擊啟動與一鍵更新。</p>
+<p>為了讓別人直接體驗，我另外製作靜態展示版：讓後端在合成市場上執行，錄下回應，再由靜態網站重現操作。展示版不需要啟動後端，也不會連接券商或外部行情服務；發布前會自動掃描是否混入真實帳戶、權杖或個人資料。</p>
+<h2 id="畫面">畫面</h2>
+<p>以下畫面皆來自使用合成資料的展示版。</p>
+<p><img alt="帳務總覽" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/ledger.DN8Q1gvI_19sJaR.webp">
+<em>各帳戶的損益、持倉估值與交易費稅，下方可查看個別持倉。</em></p>
+<p><img alt="回測資產曲線" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/backtest-curve.DHuTinXr_2uY1BY.webp">
+<em>將回測結果與等權買進持有、等權定期定額比較，並顯示每日股票投入比例。</em></p>
+<p><img alt="分段研究流程" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/staged-research.DRynaWsn_Z2qA0mX.webp">
+<em>分段研究流程：研究、驗證、凍結設定與保留測試，最後記錄結論。</em></p>
+<h2 id="開發方式">開發方式</h2>
+<p>我負責需求、研究流程與功能規劃，並驗收成果；其中最在意的是分段檢驗和資料留在本機。程式碼主要由 Claude Code 撰寫。</p>
+<ul>
+<li>後端使用 Python、FastAPI 與 SQLAlchemy，資料保存在 SQLite</li>
+<li>前端使用 React + TypeScript + Vite</li>
+<li>三十多組 Playwright 瀏覽器測試，涵蓋各頁面的桌面與手機版面</li>
+</ul>
+  </article> <nav class="mt-12 flex justify-between border-t border-border pt-4 text-sm"> <a href="/projects" class="no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <a href="#" class="no-underline text-muted hover:bg-fg hover:text-bg"> ↑ 回到頂端 </a> </nav>  </main> <footer class="mt-auto border-t border-border"> <div class="mx-auto flex max-w-3xl flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:justify-between"> <span>© 2026 finch</span> <a href="/support" class="underline underline-offset-2 hover:bg-fg hover:text-bg">贊助</a> <span>built with Astro</span> </div> </footer> </body> </html>

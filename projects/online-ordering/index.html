@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.12"><meta name="description" content="替朋友的餐飲店製作的點餐系統，整合外帶、內用點餐、付款與後台接單，已有店家實際使用。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://finch-gamedev.github.io/projects/online-ordering/"><link rel="alternate" type="application/rss+xml" title="finch blog" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap"><meta property="og:title" content="線上點餐系統"><meta property="og:description" content="替朋友的餐飲店製作的點餐系統，整合外帶、內用點餐、付款與後台接單，已有店家實際使用。"><meta property="og:type" content="website"><meta property="og:url" content="https://finch-gamedev.github.io/projects/online-ordering/"><title>線上點餐系統</title><script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.Chu2mqjK.css"></head> <body> <header class="border-b border-border"> <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4"> <a href="/" class="font-bold no-underline hover:bg-transparent hover:text-fg">
+finch<span class="cursor"></span> </a> <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"> <a href="/about" class="no-underline px-1 hover:bg-fg hover:text-bg"> 關於 </a><a href="/projects" class="no-underline px-1 bg-fg text-bg"> 作品 </a><a href="/blog" class="no-underline px-1 hover:bg-fg hover:text-bg"> 部落格 </a> <span class="text-muted">|</span> <div class="flex items-center gap-1">   <span class="bg-fg text-bg px-1">zh</span>  <span class="text-muted">/</span> <a href="/en/projects/online-ordering/" class="no-underline px-1">en</a>  </div> <button id="theme-toggle" type="button" aria-label="切換主題" class="cursor-pointer border-0 bg-transparent px-1 font-mono text-fg hover:bg-fg hover:text-bg"> <span class="dark:hidden">[light]</span> <span class="hidden dark:inline">[dark]</span> </button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);localStorage.setItem(`theme`,e?`dark`:`light`)});</script> </nav> </div> </header> <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">  <a href="/projects" class="text-sm no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <article class="prose-mono mt-6"> <header class="mb-6 border-b border-border pb-4"> <h1 class="text-2xl font-bold">線上點餐系統</h1> <p class="mt-2 text-muted">替朋友的餐飲店製作的點餐系統，整合外帶、內用點餐、付款與後台接單，已有店家實際使用。</p> <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs"> <dt class="text-muted">日期</dt> <dd> <time datetime="2026-05-27T00:00:00.000Z">2026/05/27</time> </dd>  <dt class="text-muted">標籤</dt> <dd>#tool #web #nextjs #react #typescript</dd>    <dt class="text-muted">專案連結</dt> <dd><a href="https://online-ordering-plum.vercel.app/" target="_blank" rel="noopener noreferrer">https://online-ordering-plum.vercel.app/</a></dd>  </dl> </header>   <p>朋友的店想有自己的線上點餐系統，也希望減少每個月的固定支出。我從這個需求開始，做了顧客點餐與店家接單的流程，後來陸續加入付款、庫存、出單和報表，目前已有店家實際使用。</p>
+<p>可以開啟<a href="https://online-ordering-plum.vercel.app/">展示版</a>體驗顧客點餐流程。</p>
+<h2 id="從試算表開始保留擴充空間">從試算表開始，保留擴充空間</h2>
+<p>第一版把訂單存在 Google Sheets，店家可以直接打開試算表查看；網站部署在 Vercel。資料庫與網站部署採用免費方案，先降低固定支出。</p>
+<p>隨著功能增加，我也規劃了更換資料庫的方式：Google Sheets 與 Supabase 共用同一份資料結構定義，欄位變更時自動遷移，之後需要改用 PostgreSQL 時，可以沿用原本的點餐與後台流程。</p>
+<h2 id="顧客點餐店家接單">顧客點餐，店家接單</h2>
+<ul>
+<li><strong>外帶與內用</strong>：支援客製選項、加料與預約取餐；內用顧客掃描桌上 QR Code，會自動帶入桌號。</li>
+<li><strong>付款</strong>：可選現金、LINE Pay 或 ECPay 信用卡付款。</li>
+<li><strong>店家後台</strong>：接單、追蹤訂單狀態、代客點餐，並管理庫存、菜單與營業報表；菜單可用 CSV 匯入匯出。</li>
+<li><strong>出單與通知</strong>：支援藍牙、USB、WiFi 與序列埠出單機，以及 LINE、Discord、Telegram 和 Email 新訂單通知。</li>
+</ul>
+<p>另外提供顧客集點、繁體中文與英文介面，店家也能在後台調整配色與深色模式。</p>
+<h2 id="畫面">畫面</h2>
+<p>以下截圖皆為展示版的測試資料。</p>
+<h3 id="顧客端">顧客端</h3>
+<p><img alt="顧客端菜單" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/customer-menu.FfFMIOmm_YJ1pn.webp">
+<em>依標籤篩選菜單，售完品項會自動停用。</em></p>
+<p><img alt="手機上的客製選項" loading="lazy" decoding="async" width="780" height="1688" src="/_astro/customer-options-mobile.OnwuCmmj_Z24uc9k.webp">
+<em>在手機上選擇麵體、口味與加料，售完選項會自動停用。</em></p>
+<h3 id="店家後台">店家後台</h3>
+<p><img alt="後台儀表板" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/admin-dashboard.DyNCoJzU_Zzhr4a.webp">
+<em>後台首頁彙整待接單與訂單數量，並提供各功能入口。</em></p>
+<p><img alt="訂單管理" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/admin-orders.W2U88XiB_1qiiQ6.webp">
+<em>依狀態查看訂單，確認餐點內容、付款方式與取餐時間。</em></p>
+<p><img alt="營業報表" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/admin-report.hGp8nYPz_Z2gYsnY.webp">
+<em>選擇日期區間，查看收款、熱銷品項與付款方式等統計。</em></p>
+<p><img alt="外觀主題" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/admin-theme.CRiYgLF8_2lR5hA.webp">
+<em>調整店面配色時，可以即時預覽顧客看到的畫面。</em></p>
+<h2 id="開發方式">開發方式</h2>
+<p>我負責整理店家的需求、規劃點餐與接單功能，並驗收成果。免費方案的選用與資料庫擴充方式，也是規劃的一部分。程式碼主要由 Claude Code 撰寫。</p>
+<ul>
+<li>Next.js（App Router）+ React + TypeScript + Tailwind CSS，部署在 Vercel</li>
+<li>金流串接 LINE Pay 與 ECPay；圖片上傳使用 Cloudinary</li>
+</ul>
+  </article> <nav class="mt-12 flex justify-between border-t border-border pt-4 text-sm"> <a href="/projects" class="no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <a href="#" class="no-underline text-muted hover:bg-fg hover:text-bg"> ↑ 回到頂端 </a> </nav>  </main> <footer class="mt-auto border-t border-border"> <div class="mx-auto flex max-w-3xl flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:justify-between"> <span>© 2026 finch</span> <a href="/support" class="underline underline-offset-2 hover:bg-fg hover:text-bg">贊助</a> <span>built with Astro</span> </div> </footer> </body> </html>

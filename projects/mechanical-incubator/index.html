@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.12"><meta name="description" content="讓兩台車「生」出新車的《殭屍毀滅工程》Build 42 模組，從車輛重疊的意外延伸成一套孵化玩法。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://finch-gamedev.github.io/projects/mechanical-incubator/"><link rel="alternate" type="application/rss+xml" title="finch blog" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap"><meta property="og:title" content="機械孵化器 Mechanical Incubator"><meta property="og:description" content="讓兩台車「生」出新車的《殭屍毀滅工程》Build 42 模組，從車輛重疊的意外延伸成一套孵化玩法。"><meta property="og:type" content="website"><meta property="og:url" content="https://finch-gamedev.github.io/projects/mechanical-incubator/"><title>機械孵化器 Mechanical Incubator</title><script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.Chu2mqjK.css"></head> <body> <header class="border-b border-border"> <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4"> <a href="/" class="font-bold no-underline hover:bg-transparent hover:text-fg">
+finch<span class="cursor"></span> </a> <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"> <a href="/about" class="no-underline px-1 hover:bg-fg hover:text-bg"> 關於 </a><a href="/projects" class="no-underline px-1 bg-fg text-bg"> 作品 </a><a href="/blog" class="no-underline px-1 hover:bg-fg hover:text-bg"> 部落格 </a> <span class="text-muted">|</span> <div class="flex items-center gap-1">   <span class="bg-fg text-bg px-1">zh</span>  <span class="text-muted">/</span> <a href="/en/projects/mechanical-incubator/" class="no-underline px-1">en</a>  </div> <button id="theme-toggle" type="button" aria-label="切換主題" class="cursor-pointer border-0 bg-transparent px-1 font-mono text-fg hover:bg-fg hover:text-bg"> <span class="dark:hidden">[light]</span> <span class="hidden dark:inline">[dark]</span> </button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);localStorage.setItem(`theme`,e?`dark`:`light`)});</script> </nav> </div> </header> <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">  <a href="/projects" class="text-sm no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <article class="prose-mono mt-6"> <header class="mb-6 border-b border-border pb-4"> <h1 class="text-2xl font-bold">機械孵化器 Mechanical Incubator</h1> <p class="mt-2 text-muted">讓兩台車「生」出新車的《殭屍毀滅工程》Build 42 模組，從車輛重疊的意外延伸成一套孵化玩法。</p> <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs"> <dt class="text-muted">日期</dt> <dd> <time datetime="2026-11-25T00:00:00.000Z">2026/11/25</time> </dd>  <dt class="text-muted">標籤</dt> <dd>#mod #game #lua #blender</dd>    <dt class="text-muted">專案連結</dt> <dd><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3845560786" target="_blank" rel="noopener noreferrer">https://steamcommunity.com/sharedfiles/filedetails/?id=3845560786</a></dd>  </dl> </header>   <p>有一次玩《殭屍毀滅工程》（Project Zomboid），遊戲把一台車生成在已經停著車的停車格上，兩台車就這樣疊在一起。我看著那個畫面，忽然想到：如果它們能「生」出一台新車呢？</p>
+<p>這個意外後來變成 Mechanical Incubator：替 Build 42 製作的車輛孵化模組，已發布在 Steam 工作坊。海報上的「It Wasn’t an Accident.」（這可不是意外），也在呼應這個起點。</p>
+<p><img alt="機械孵化器海報" loading="lazy" decoding="async" width="512" height="512" src="/_astro/poster-en.HV5Ll1Za_Z1XWCLu.webp">
+<em>兩台樣本車，孵化出一台繼承雙方特色的新車。</em></p>
+<h2 id="從固定設施改成能拖走的車輛">從固定設施改成能拖走的車輛</h2>
+<p>孵化器原本規劃成玩家建造的設施，後來改成在地圖上尋找、可以拖行的車輛。玩家能把它帶回基地，孵化途中也能拖走。</p>
+<p>實作上，它以原版拖車為基礎，將孵化狀態、材料與後代資料保存在車輛資料中，讓這套玩法能隨著孵化器一起移動。</p>
+<h2 id="孵化玩法">孵化玩法</h2>
+<p>找到孵化器後，登記附近的兩台車為樣本，備妥材料、汽油與丙烷就能開始。等待孵化完成，再選擇位置放下新車。</p>
+<ul>
+<li><strong>繼承特徵</strong>：車種取自其中一台樣本，顏色可以混合；引擎品質與輪胎、煞車、避震等零件款式也會從樣本繼承。</li>
+<li><strong>付出成本</strong>：孵化會消耗材料與燃料，並扣除樣本車的零件耐久；大型車輛需要更多材料。</li>
+<li><strong>調整規則</strong>：沙盒選項可設定孵化時間、成本、遺傳方式、代數上限與生成條件等。</li>
+</ul>
+<p>支援單人與多人遊戲、繁體中文與英文，也可以加入現有存檔。</p>
+<h2 id="畫面">畫面</h2>
+<p><img alt="孵化器模型" loading="lazy" decoding="async" width="1280" height="720" src="/_astro/showcase.COP3Soqa_Z2pRPOs.webp">
+<em>履帶底盤搭配汽油槽與丙烷槽，前方加上可供拖行的 A 字形拖桿。</em></p>
+<h2 id="開發與測試">開發與測試</h2>
+<p>我負責玩法、功能規劃與驗收，包括把孵化器從可建造設施改成可拖行車輛。程式碼主要由 Claude Code 撰寫。</p>
+<ul>
+<li>Lua 模組分為客戶端、伺服器與共用三層，透過指令同步多人遊戲的孵化狀態</li>
+<li>Blender 腳本處理模型轉向、拖桿、縮放、減面與 UV，將材質烘焙成單張貼圖；模型約 12,000 面，海報與展示圖也由 Blender 腳本算繪</li>
+<li>提供工作坊上傳資料夾的建置腳本，以及啟動本機伺服器與兩個遊戲客戶端的多人測試腳本</li>
+</ul>
+<h2 id="素材出處">素材出處</h2>
+<p>孵化器模型改作自 Berk Gedik 的「<a href="https://sketchfab.com/3d-models/sci-fi-welding-vehicle-40a215bf2244434a96f79684160e0e9f">Sci-Fi Welding Vehicle</a>」，以 <a href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 授權。已修改：轉向使焊接手臂朝後、加上 A 字形拖桿、縮放、減面、重做貼圖，並轉成 Project Zomboid 格式。原作者沒有為本模組背書。</p>
+  </article> <nav class="mt-12 flex justify-between border-t border-border pt-4 text-sm"> <a href="/projects" class="no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <a href="#" class="no-underline text-muted hover:bg-fg hover:text-bg"> ↑ 回到頂端 </a> </nav>  </main> <footer class="mt-auto border-t border-border"> <div class="mx-auto flex max-w-3xl flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:justify-between"> <span>© 2026 finch</span> <a href="/support" class="underline underline-offset-2 hover:bg-fg hover:text-bg">贊助</a> <span>built with Astro</span> </div> </footer> </body> </html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.12"><meta name="description" content="Built for a friend's restaurant and used in production, with pickup and dine-in ordering, payments and an admin panel."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://finch-gamedev.github.io/en/projects/online-ordering/"><link rel="alternate" type="application/rss+xml" title="finch blog" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap"><meta property="og:title" content="Online Ordering System"><meta property="og:description" content="Built for a friend's restaurant and used in production, with pickup and dine-in ordering, payments and an admin panel."><meta property="og:type" content="website"><meta property="og:url" content="https://finch-gamedev.github.io/en/projects/online-ordering/"><title>Online Ordering System</title><script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.Chu2mqjK.css"></head> <body> <header class="border-b border-border"> <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4"> <a href="/en/" class="font-bold no-underline hover:bg-transparent hover:text-fg">
+finch<span class="cursor"></span> </a> <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"> <a href="/en/about" class="no-underline px-1 hover:bg-fg hover:text-bg"> About </a><a href="/en/projects" class="no-underline px-1 bg-fg text-bg"> Projects </a><a href="/en/blog" class="no-underline px-1 hover:bg-fg hover:text-bg"> Blog </a> <span class="text-muted">|</span> <div class="flex items-center gap-1">   <a href="/projects/online-ordering" class="no-underline px-1">zh</a>  <span class="text-muted">/</span> <span class="bg-fg text-bg px-1">en</span>  </div> <button id="theme-toggle" type="button" aria-label="toggle theme" class="cursor-pointer border-0 bg-transparent px-1 font-mono text-fg hover:bg-fg hover:text-bg"> <span class="dark:hidden">[light]</span> <span class="hidden dark:inline">[dark]</span> </button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);localStorage.setItem(`theme`,e?`dark`:`light`)});</script> </nav> </div> </header> <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">  <a href="/en/projects" class="text-sm no-underline text-muted hover:bg-fg hover:text-bg"> ← back </a> <article class="prose-mono mt-6"> <header class="mb-6 border-b border-border pb-4"> <h1 class="text-2xl font-bold">Online Ordering System</h1> <p class="mt-2 text-muted">Built for a friend&#39;s restaurant and used in production, with pickup and dine-in ordering, payments and an admin panel.</p> <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs"> <dt class="text-muted">date</dt> <dd> <time datetime="2026-05-27T00:00:00.000Z">05/27/2026</time> </dd>  <dt class="text-muted">tags</dt> <dd>#tool #web #nextjs #react #typescript</dd>    <dt class="text-muted">Project link</dt> <dd><a href="https://online-ordering-plum.vercel.app/" target="_blank" rel="noopener noreferrer">https://online-ordering-plum.vercel.app/</a></dd>  </dl> </header>   <p>A friend’s restaurant wanted its own online ordering system while keeping monthly overheads down. I started with customer ordering and order intake, then added payments, stock management, receipt printing and reports. A restaurant is now using it in production.</p>
+<p>You can try the customer ordering flow in the <a href="https://online-ordering-plum.vercel.app/">demo</a>.</p>
+<h2 id="start-with-a-spreadsheet-leave-room-to-grow">Start with a spreadsheet, leave room to grow</h2>
+<p>The first version stored orders in Google Sheets, so the owner could open a spreadsheet to see them, with the site hosted on Vercel. Database services and hosting use free tiers to keep fixed costs down.</p>
+<p>As features grew, I planned a way to change databases. Google Sheets and Supabase share a schema definition, with automatic migrations when columns change. Moving to PostgreSQL can keep the existing ordering and admin workflows.</p>
+<h2 id="ordering-and-order-intake">Ordering and order intake</h2>
+<ul>
+<li><strong>Pickup and dine-in</strong>: custom options, add-ons and scheduled pickup. Scanning a table’s QR code fills in its number automatically.</li>
+<li><strong>Payments</strong>: cash, LINE Pay or ECPay credit card payments.</li>
+<li><strong>Admin panel</strong>: accept and track orders, order on a customer’s behalf, and manage stock, menus and sales reports. Menus support CSV import and export.</li>
+<li><strong>Printing and notifications</strong>: Bluetooth, USB, WiFi and serial receipt printers, plus new-order alerts through LINE, Discord, Telegram and email.</li>
+</ul>
+<p>The system also includes loyalty points, Traditional Chinese and English, and storefront colours and dark mode configurable from the admin panel.</p>
+<h2 id="screenshots">Screenshots</h2>
+<p>All screenshots use the demo’s test data. The interface is shown in Traditional Chinese.</p>
+<h3 id="customer-side">Customer side</h3>
+<p><img alt="Customer menu" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/customer-menu.FfFMIOmm_YJ1pn.webp">
+<em>Filter the menu by tag. Sold-out items are disabled automatically.</em></p>
+<p><img alt="Custom options on mobile" loading="lazy" decoding="async" width="780" height="1688" src="/_astro/customer-options-mobile.OnwuCmmj_Z24uc9k.webp">
+<em>Choose noodles, sauce and add-ons on a phone, with sold-out options disabled.</em></p>
+<h3 id="admin-panel">Admin panel</h3>
+<p><img alt="Admin dashboard" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/admin-dashboard.DyNCoJzU_Zzhr4a.webp">
+<em>The admin home shows pending orders and order counts, with shortcuts to each feature.</em></p>
+<p><img alt="Order management" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/admin-orders.W2U88XiB_1qiiQ6.webp">
+<em>View orders by status and check items, payment method and pickup time.</em></p>
+<p><img alt="Sales report" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/admin-report.hGp8nYPz_Z2gYsnY.webp">
+<em>Choose a date range to review payments, best sellers and payment methods.</em></p>
+<p><img alt="Appearance theme" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/admin-theme.CRiYgLF8_2lR5hA.webp">
+<em>Preview the customer-facing storefront while adjusting its colours.</em></p>
+<h2 id="development">Development</h2>
+<p>I worked through the restaurant’s requirements, planned ordering and order intake, and checked the results. Choosing free-tier services and planning for a database change were part of that work. Most of the code was written by Claude Code.</p>
+<ul>
+<li>Next.js (App Router) + React + TypeScript + Tailwind CSS, deployed on Vercel</li>
+<li>Payments via LINE Pay and ECPay; image uploads via Cloudinary</li>
+</ul>
+  </article> <nav class="mt-12 flex justify-between border-t border-border pt-4 text-sm"> <a href="/en/projects" class="no-underline text-muted hover:bg-fg hover:text-bg"> ← back </a> <a href="#" class="no-underline text-muted hover:bg-fg hover:text-bg"> ↑ back to top </a> </nav>  </main> <footer class="mt-auto border-t border-border"> <div class="mx-auto flex max-w-3xl flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:justify-between"> <span>© 2026 finch</span> <a href="/en/support" class="underline underline-offset-2 hover:bg-fg hover:text-bg">Support</a> <span>built with Astro</span> </div> </footer> </body> </html>

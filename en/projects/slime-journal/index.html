@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.12"><meta name="description" content="A 3D tower defense game in development. A round little slime gulps down invaders, soaks up their elements, and splits off a piece of itself to become a tower. Nine elements, infused in order, make over two thousand towers."><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://finch-gamedev.github.io/en/projects/slime-journal/"><link rel="alternate" type="application/rss+xml" title="finch blog" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap"><meta property="og:title" content="Slime Journal"><meta property="og:description" content="A 3D tower defense game in development. A round little slime gulps down invaders, soaks up their elements, and splits off a piece of itself to become a tower. Nine elements, infused in order, make over two thousand towers."><meta property="og:type" content="website"><meta property="og:url" content="https://finch-gamedev.github.io/en/projects/slime-journal/"><title>Slime Journal</title><script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.Chu2mqjK.css"></head> <body> <header class="border-b border-border"> <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4"> <a href="/en/" class="font-bold no-underline hover:bg-transparent hover:text-fg">
+finch<span class="cursor"></span> </a> <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"> <a href="/en/about" class="no-underline px-1 hover:bg-fg hover:text-bg"> About </a><a href="/en/projects" class="no-underline px-1 bg-fg text-bg"> Projects </a><a href="/en/blog" class="no-underline px-1 hover:bg-fg hover:text-bg"> Blog </a> <span class="text-muted">|</span> <div class="flex items-center gap-1">   <a href="/projects/slime-journal" class="no-underline px-1">zh</a>  <span class="text-muted">/</span> <span class="bg-fg text-bg px-1">en</span>  </div> <button id="theme-toggle" type="button" aria-label="toggle theme" class="cursor-pointer border-0 bg-transparent px-1 font-mono text-fg hover:bg-fg hover:text-bg"> <span class="dark:hidden">[light]</span> <span class="hidden dark:inline">[dark]</span> </button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);localStorage.setItem(`theme`,e?`dark`:`light`)});</script> </nav> </div> </header> <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">  <a href="/en/projects" class="text-sm no-underline text-muted hover:bg-fg hover:text-bg"> ← back </a> <article class="prose-mono mt-6"> <header class="mb-6 border-b border-border pb-4"> <h1 class="text-2xl font-bold">Slime Journal</h1> <p class="mt-2 text-muted">A 3D tower defense game in development. A round little slime gulps down invaders, soaks up their elements, and splits off a piece of itself to become a tower. Nine elements, infused in order, make over two thousand towers.</p> <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs"> <dt class="text-muted">date</dt> <dd> <time datetime="2026-12-24T00:00:00.000Z">12/24/2026</time> </dd>  <dt class="text-muted">tags</dt> <dd>#game #unity #csharp #ecs #claude-code</dd>    </dl> </header>   <p>Slime Journal is an isometric 3D tower defense game I’m making in Unity 6. It hasn’t been released yet.</p>
+<p>The hero is a round little slime. When invaders rush down the path toward its nest, it doesn’t just sit back and build towers: it charges in, opens wide and swallows them whole, soaking up their elements. The more it eats, the bigger, stronger and slower it gets. To build a tower, it splits off a little piece of itself. What it eats, and when, decides what towers it can become.</p>
+<p>The screenshots show the Traditional Chinese interface; the game also supports English.</p>
+<p><img alt="A battle on a lakeside level" loading="lazy" decoding="async" width="1920" height="1080" src="/_astro/battle.JK6LILAQ_27jA21.webp">
+<em>A lakeside level: the slime in the middle is full of water and has turned blue, surrounded by towers of different elements it split off, while enemies walk along the path.</em></p>
+<h2 id="you-are-what-you-eat">You are what you eat</h2>
+<p>The slime can eat nine elements: fire, water, earth, wind, lightning, ice, light, dark and poison. A tier-1 tower has one element; pour in a second and a third and it evolves, and <strong>the order matters</strong>: water poured into a fire tower is not the same as fire poured into a water tower. Nine elements across three tiers make 2,315 towers.</p>
+<ul>
+<li><strong>Pick a branch</strong>: an infusion often offers two directions. Pour water into an earth tower, and it can become a clay cannon or a loam tower.</li>
+<li><strong>Into the journal</strong>: every tower found goes onto a star map, with the nine elements in a ring and each cluster standing for one combination.</li>
+<li><strong>Eat their tricks</strong>: traits eaten from enemies stay with the slime as abilities, and once a boss is down, the slime can eat it whole.</li>
+</ul>
+<h2 id="hold-the-path-or-leave-home">Hold the path, or leave home</h2>
+<ul>
+<li><strong>Tower defense levels</strong>: 35 levels across 9 regions, each with a boss</li>
+<li><strong>Roguelike</strong>: randomized map routes, with 10 difficulty levels to climb</li>
+<li><strong>Four-sided night watch</strong>: enemies come from all four directions, night after night, plus an endless mode</li>
+<li><strong>Survival world</strong>: a 512-tile map with 9 biomes, ruins and outposts, where the goal is to find and purify 9 elemental cores</li>
+<li><strong>The slime’s home</strong>: a little house built on a floating island out of element blocks</li>
+<li><strong>Level editor</strong>: paint terrain, heights, ramps and enemy paths directly in 3D and play-test right away; finished levels can be shared as mods on the Steam Workshop</li>
+</ul>
+<p>It plays with keyboard and mouse, gamepads or touch; up to 4 slimes can stick together on one computer, and the interface is in Traditional Chinese and English.</p>
+<h2 id="screenshots">Screenshots</h2>
+<p><img alt="Choosing an evolution branch" loading="lazy" decoding="async" width="1920" height="1080" src="/_astro/branch.AIPP_JAR_Z24oHII.webp">
+<em>Pouring water into an earth tower: a radial menu lets the player choose which tower it becomes.</em></p>
+<p><img alt="Evolution tree" loading="lazy" decoding="async" width="1920" height="1080" src="/_astro/tree.C0_fpqQq_1AhQHh.webp">
+<em>The evolution tree: nine elements in a ring; lit dots are towers already found.</em></p>
+<p><img alt="Survival world" loading="lazy" decoding="async" width="1920" height="1080" src="/_astro/world.-WU25s44_ZD5icQ.webp">
+<em>A wetland in the survival world: the slime ate fire and turned a warm orange. Top right are the minimap and tracked quests.</em></p>
+<p><img alt="Level editor" loading="lazy" decoding="async" width="1920" height="1080" src="/_astro/editor.DrQ6-5s0_Z1rMXJS.webp">
+<em>The 3D level editor: use the tools at the bottom to paint water and raise the ground, then click out the path enemies will follow.</em></p>
+<h2 id="release-plan">Release plan</h2>
+<p>This is the current plan, and it may change:</p>
+<ul>
+<li><strong>Late February 2027</strong>: the Steam store page goes live, so you can add the slime to your wishlist</li>
+<li><strong>June 14–21, 2027</strong>: Steam Next Fest, with a free demo</li>
+<li><strong>After Next Fest</strong>: full release</li>
+</ul>
+<h2 id="how-its-made">How it’s made</h2>
+<p>I handle the game design, planning and review: I decide every rule and every trade-off, then play it to check how it feels. Most of the code was written by Claude Code.</p>
+<ul>
+<li>The simulation runs on Unity ECS (Entities + Burst) and is rendered directly by Entities Graphics</li>
+<li>All content is JSON content packs: towers, enemies, levels and quests are built from data at runtime, with no prefabs and no hand-edited scenes; the official content and player mods use the same format</li>
+<li>Tower behavior is composed from effect components, so most new towers need only data, not new code</li>
+<li>Models, effects, sound effects and music are all generated by code; the UI is built in C# with UI Toolkit</li>
+<li>Over 1,300 automated tests, plus a walkthrough process that plays the game like a player across input devices, languages and screen ratios to catch overflowing text, wrong button prompts and similar problems</li>
+</ul>
+  </article> <nav class="mt-12 flex justify-between border-t border-border pt-4 text-sm"> <a href="/en/projects" class="no-underline text-muted hover:bg-fg hover:text-bg"> ← back </a> <a href="#" class="no-underline text-muted hover:bg-fg hover:text-bg"> ↑ back to top </a> </nav>  </main> <footer class="mt-auto border-t border-border"> <div class="mx-auto flex max-w-3xl flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:justify-between"> <span>© 2026 finch</span> <a href="/en/support" class="underline underline-offset-2 hover:bg-fg hover:text-bg">Support</a> <span>built with Astro</span> </div> </footer> </body> </html>

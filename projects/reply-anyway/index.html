@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.12"><meta name="description" content="為不知道怎麼回訊息的時候而做的網頁工具，先從選項裡挑出自己的想法，再由 AI 寫成三則可以直接傳的回覆。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://finch-gamedev.github.io/projects/reply-anyway/"><link rel="alternate" type="application/rss+xml" title="finch blog" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap"><meta property="og:title" content="對話選擇器 Reply Anyway"><meta property="og:description" content="為不知道怎麼回訊息的時候而做的網頁工具，先從選項裡挑出自己的想法，再由 AI 寫成三則可以直接傳的回覆。"><meta property="og:type" content="website"><meta property="og:url" content="https://finch-gamedev.github.io/projects/reply-anyway/"><title>對話選擇器 Reply Anyway</title><script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.Chu2mqjK.css"></head> <body> <header class="border-b border-border"> <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4"> <a href="/" class="font-bold no-underline hover:bg-transparent hover:text-fg">
+finch<span class="cursor"></span> </a> <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"> <a href="/about" class="no-underline px-1 hover:bg-fg hover:text-bg"> 關於 </a><a href="/projects" class="no-underline px-1 bg-fg text-bg"> 作品 </a><a href="/blog" class="no-underline px-1 hover:bg-fg hover:text-bg"> 部落格 </a> <span class="text-muted">|</span> <div class="flex items-center gap-1">   <span class="bg-fg text-bg px-1">zh</span>  <span class="text-muted">/</span> <a href="/en/projects/reply-anyway/" class="no-underline px-1">en</a>  </div> <button id="theme-toggle" type="button" aria-label="切換主題" class="cursor-pointer border-0 bg-transparent px-1 font-mono text-fg hover:bg-fg hover:text-bg"> <span class="dark:hidden">[light]</span> <span class="hidden dark:inline">[dark]</span> </button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);localStorage.setItem(`theme`,e?`dark`:`light`)});</script> </nav> </div> </header> <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">  <a href="/projects" class="text-sm no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <article class="prose-mono mt-6"> <header class="mb-6 border-b border-border pb-4"> <h1 class="text-2xl font-bold">對話選擇器 Reply Anyway</h1> <p class="mt-2 text-muted">為不知道怎麼回訊息的時候而做的網頁工具，先從選項裡挑出自己的想法，再由 AI 寫成三則可以直接傳的回覆。</p> <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs"> <dt class="text-muted">日期</dt> <dd> <time datetime="2026-12-22T00:00:00.000Z">2026/12/22</time> </dd>  <dt class="text-muted">標籤</dt> <dd>#tool #web #ai #react #typescript</dd>    <dt class="text-muted">專案連結</dt> <dd><a href="https://reply-anyway.finch-gamedev.workers.dev/" target="_blank" rel="noopener noreferrer">https://reply-anyway.finch-gamedev.workers.dev/</a></dd>  </dl> </header>   <p>看到訊息卻不知道怎麼回的時候，難的通常不是遣詞用字，而是還沒想清楚自己要說什麼。所以我做了一個工具：貼上對方說的話，先從選項裡挑出自己的想法，再讓 AI 寫成句子。</p>
+<p>不必註冊帳號，紀錄只存在自己的瀏覽器裡。介面支援繁體中文與英文，也能用鍵盤和螢幕閱讀器操作。</p>
+<h2 id="先選想法再寫成句子">先選想法，再寫成句子</h2>
+<p>AI 會先整理出幾個回覆方向，例如答應、拒絕、還不確定，每個方向底下再列出可以說的內容。使用者點選真正想表達的，AI 只負責把它說得自然，所以回覆說的是自己的意思，而不是 AI 替你決定的話。</p>
+<p>我也花了很多心思在不常發生、但發生時很重要的情況：訊息透露出輕生的念頭、自己寫下危機字詞、AI 拒絕協助、網路中斷或存檔失敗。每一種都想清楚畫面該說什麼、使用者下一步能做什麼，才不會在最需要幫忙的時候卡住。</p>
+<h2 id="可以做什麼">可以做什麼</h2>
+<ul>
+<li>貼上對方的訊息，從 AI 整理的方向與選項中挑選；也能自己寫想法，或讓 AI 從某個想法再往下延伸。</li>
+<li>選項一產生就顯示在畫面上，不必等全部完成。</li>
+<li>指定語氣（例如輕鬆一點、正式一點），拿到三則風格不同的回覆，不滿意可以再寫。</li>
+<li>訊息可能涉及自我傷害時，提供關心與詢問對方是否安全的選項，並顯示求助專線；會傷害別人的內容則不協助。</li>
+</ul>
+<h2 id="畫面">畫面</h2>
+<p>以下截圖使用真實的 AI 回應，畫面為手機版。</p>
+<p><img alt="首頁、挑選選項與三則回覆" loading="lazy" decoding="async" width="2460" height="1688" src="/_astro/screens.CK8jARu9_42hSA.webp">
+<em>由左到右：貼上對方說的話；先選一個方向，再點選想說的內容；依照選擇寫出三則語氣不同的回覆，可以直接修改再複製。</em></p>
+<h2 id="開發方式">開發方式</h2>
+<p>我負責規劃使用流程、安全與用量的規則，並驗收成果。程式碼主要由 Claude Code 撰寫。</p>
+<ul>
+<li>React + TypeScript + Vite，後端用 Hono 跑在 Cloudflare Workers</li>
+<li>使用 Claude Sonnet 5.5 產生選項與回覆，以串流方式逐一送出選項</li>
+<li>用 Durable Object 記錄每天的使用次數與每月的 AI 費用，超過上限就暫停；搭配 Cloudflare Turnstile 防止濫用</li>
+<li>紀錄存在瀏覽器的 IndexedDB，以 Playwright 端對端測試涵蓋主要流程與錯誤情況</li>
+</ul>
+  </article> <nav class="mt-12 flex justify-between border-t border-border pt-4 text-sm"> <a href="/projects" class="no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <a href="#" class="no-underline text-muted hover:bg-fg hover:text-bg"> ↑ 回到頂端 </a> </nav>  </main> <footer class="mt-auto border-t border-border"> <div class="mx-auto flex max-w-3xl flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:justify-between"> <span>© 2026 finch</span> <a href="/support" class="underline underline-offset-2 hover:bg-fg hover:text-bg">贊助</a> <span>built with Astro</span> </div> </footer> </body> </html>

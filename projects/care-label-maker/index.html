@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.12"><meta name="description" content="為少量製作衣物洗標而做的網頁工具，可組合洗滌符號與文字，排版列印或輸出 PDF。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://finch-gamedev.github.io/projects/care-label-maker/"><link rel="alternate" type="application/rss+xml" title="finch blog" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap"><meta property="og:title" content="洗標製作工具 Care Label Maker"><meta property="og:description" content="為少量製作衣物洗標而做的網頁工具，可組合洗滌符號與文字，排版列印或輸出 PDF。"><meta property="og:type" content="website"><meta property="og:url" content="https://finch-gamedev.github.io/projects/care-label-maker/"><title>洗標製作工具 Care Label Maker</title><script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.Chu2mqjK.css"></head> <body> <header class="border-b border-border"> <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4"> <a href="/" class="font-bold no-underline hover:bg-transparent hover:text-fg">
+finch<span class="cursor"></span> </a> <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"> <a href="/about" class="no-underline px-1 hover:bg-fg hover:text-bg"> 關於 </a><a href="/projects" class="no-underline px-1 bg-fg text-bg"> 作品 </a><a href="/blog" class="no-underline px-1 hover:bg-fg hover:text-bg"> 部落格 </a> <span class="text-muted">|</span> <div class="flex items-center gap-1">   <span class="bg-fg text-bg px-1">zh</span>  <span class="text-muted">/</span> <a href="/en/projects/care-label-maker/" class="no-underline px-1">en</a>  </div> <button id="theme-toggle" type="button" aria-label="切換主題" class="cursor-pointer border-0 bg-transparent px-1 font-mono text-fg hover:bg-fg hover:text-bg"> <span class="dark:hidden">[light]</span> <span class="hidden dark:inline">[dark]</span> </button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);localStorage.setItem(`theme`,e?`dark`:`light`)});</script> </nav> </div> </header> <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">  <a href="/projects" class="text-sm no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <article class="prose-mono mt-6"> <header class="mb-6 border-b border-border pb-4"> <h1 class="text-2xl font-bold">洗標製作工具 Care Label Maker</h1> <p class="mt-2 text-muted">為少量製作衣物洗標而做的網頁工具，可組合洗滌符號與文字，排版列印或輸出 PDF。</p> <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs"> <dt class="text-muted">日期</dt> <dd> <time datetime="2026-05-26T00:00:00.000Z">2026/05/26</time> </dd>  <dt class="text-muted">標籤</dt> <dd>#tool #web #react #typescript</dd>    <dt class="text-muted">專案連結</dt> <dd><a href="https://care-label-maker.finch-gamedev.workers.dev/" target="_blank" rel="noopener noreferrer">https://care-label-maker.finch-gamedev.workers.dev/</a></dd>  </dl> </header>   <p>朋友在蝦皮經營服飾賣場，需要替衣服製作洗標。少量訂製的成本高，自己用繪圖軟體拼符號又費工，所以我做了一個打開網頁就能挑符號、排版和列印的工具。</p>
+<p>小品牌和手作者也可以用它製作洗標，不必安裝軟體或註冊帳號，編輯內容會保存在瀏覽器裡。介面支援繁體中文與英文。</p>
+<h2 id="先把列印尺寸想清楚">先把列印尺寸想清楚</h2>
+<p>洗標最後要印在紙上，我最在意的是預覽、列印與 PDF 的排版能保持一致。因此從一開始，就讓三種輸出共用同一份以毫米為單位的 SVG，後續調整內容時也能一起更新。</p>
+<p>洗滌符號則用「基底形狀加上修飾」生成，讓不同符號維持一致的線寬，也方便放大檢查細節。</p>
+<h2 id="可以做什麼">可以做什麼</h2>
+<ul>
+<li>選用 61 個 ISO 3758 洗滌符號，涵蓋洗滌、漂白、乾燥、熨燙與專業清洗。</li>
+<li>自由組合、排序品牌文字、成分與符號區塊；符號放不下時，標籤會自動增高。</li>
+<li>設定標籤尺寸，自動排滿 A4、Letter 或捲筒標籤紙，再列印或輸出 PDF。</li>
+</ul>
+<h2 id="畫面">畫面</h2>
+<p><img alt="主畫面" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/editor.qFsRaAfd_113vYc.webp">
+<em>左側挑選符號，中間預覽整張標籤紙，右側編輯文字與尺寸。</em></p>
+<p><img alt="預覽放大" loading="lazy" decoding="async" width="1920" height="1200" src="/_astro/preview-zoom.CkUx1GFJ_No03A.webp">
+<em>放大檢查符號與排版，虛線標示裁切位置。</em></p>
+<h2 id="開發方式">開發方式</h2>
+<p>我負責整理使用需求、規劃功能與驗收，並決定讓三種輸出共用 SVG。程式碼主要由 Claude Code 撰寫。</p>
+<ul>
+<li>React + TypeScript + Vite，純前端，部署在 Cloudflare Workers</li>
+<li>PDF 輸出使用 svg2pdf.js 與 jsPDF</li>
+<li>Zustand 管理編輯狀態，localStorage 保存內容</li>
+</ul>
+  </article> <nav class="mt-12 flex justify-between border-t border-border pt-4 text-sm"> <a href="/projects" class="no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <a href="#" class="no-underline text-muted hover:bg-fg hover:text-bg"> ↑ 回到頂端 </a> </nav>  </main> <footer class="mt-auto border-t border-border"> <div class="mx-auto flex max-w-3xl flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:justify-between"> <span>© 2026 finch</span> <a href="/support" class="underline underline-offset-2 hover:bg-fg hover:text-bg">贊助</a> <span>built with Astro</span> </div> </footer> </body> </html>

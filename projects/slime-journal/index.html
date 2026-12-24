@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="zh-TW"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v7.4.12"><meta name="description" content="開發中的 3D 塔防遊戲。圓滾滾的史萊姆把入侵者一口吞掉、吸收牠們的元素，再把自己分一小塊出去變成防禦塔。九種元素依注入順序組出兩千多座塔。"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="canonical" href="https://finch-gamedev.github.io/projects/slime-journal/"><link rel="alternate" type="application/rss+xml" title="finch blog" href="/rss.xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;700&display=swap"><meta property="og:title" content="史萊姆日記 Slime Journal"><meta property="og:description" content="開發中的 3D 塔防遊戲。圓滾滾的史萊姆把入侵者一口吞掉、吸收牠們的元素，再把自己分一小塊出去變成防禦塔。九種元素依注入順序組出兩千多座塔。"><meta property="og:type" content="website"><meta property="og:url" content="https://finch-gamedev.github.io/projects/slime-journal/"><title>史萊姆日記 Slime Journal</title><script>
+      (function () {
+        var stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.Chu2mqjK.css"></head> <body> <header class="border-b border-border"> <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4"> <a href="/" class="font-bold no-underline hover:bg-transparent hover:text-fg">
+finch<span class="cursor"></span> </a> <nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm"> <a href="/about" class="no-underline px-1 hover:bg-fg hover:text-bg"> 關於 </a><a href="/projects" class="no-underline px-1 bg-fg text-bg"> 作品 </a><a href="/blog" class="no-underline px-1 hover:bg-fg hover:text-bg"> 部落格 </a> <span class="text-muted">|</span> <div class="flex items-center gap-1">   <span class="bg-fg text-bg px-1">zh</span>  <span class="text-muted">/</span> <a href="/en/projects/slime-journal/" class="no-underline px-1">en</a>  </div> <button id="theme-toggle" type="button" aria-label="切換主題" class="cursor-pointer border-0 bg-transparent px-1 font-mono text-fg hover:bg-fg hover:text-bg"> <span class="dark:hidden">[light]</span> <span class="hidden dark:inline">[dark]</span> </button><script type="module">document.getElementById(`theme-toggle`)?.addEventListener(`click`,()=>{let e=document.documentElement.classList.toggle(`dark`);localStorage.setItem(`theme`,e?`dark`:`light`)});</script> </nav> </div> </header> <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8">  <a href="/projects" class="text-sm no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <article class="prose-mono mt-6"> <header class="mb-6 border-b border-border pb-4"> <h1 class="text-2xl font-bold">史萊姆日記 Slime Journal</h1> <p class="mt-2 text-muted">開發中的 3D 塔防遊戲。圓滾滾的史萊姆把入侵者一口吞掉、吸收牠們的元素，再把自己分一小塊出去變成防禦塔。九種元素依注入順序組出兩千多座塔。</p> <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs"> <dt class="text-muted">日期</dt> <dd> <time datetime="2026-12-24T00:00:00.000Z">2026/12/24</time> </dd>  <dt class="text-muted">標籤</dt> <dd>#game #unity #csharp #ecs #claude-code</dd>    </dl> </header>   <p>《史萊姆日記》是我正在製作的 3D 等角塔防遊戲（Unity 6），還沒有上架。</p>
+<p>主角是一隻圓滾滾的史萊姆。入侵者沿著小路衝向牠的巢時，牠不只會乖乖站在旁邊蓋塔，還會自己衝上去，張嘴把敵人整隻吞下肚，吸收牠們身上的元素。吃得越多，身體越大、越強，也越走不動；想蓋塔，就把自己分一小塊出去。吃什麼、什麼時候吃，決定牠能變出什麼樣的塔。</p>
+<p><img alt="湖畔關卡的戰鬥" loading="lazy" decoding="async" width="1920" height="1080" src="/_astro/battle.JK6LILAQ_27jA21.webp">
+<em>湖畔的關卡：中間是剛吃飽水元素、變成水藍色的史萊姆，周圍是牠分出去的各種元素塔，敵人正沿著路走過來。</em></p>
+<h2 id="吃什麼就變成什麼">吃什麼，就變成什麼</h2>
+<p>史萊姆吃得到九種元素：火、水、土、風、雷、冰、光、暗、毒。一階塔只有一種元素，再往裡面注入第二、第三種，它就會進化，而且<strong>順序有差</strong>：在火塔裡加水，和在水塔裡加火，長出來的塔不一樣。九種元素、三個階級，一共 2,315 座塔。</p>
+<ul>
+<li><strong>選一條路長大</strong>：注入時常常有兩個方向可以選，例如同樣往土塔裡加水，可以變成黏土砲塔，也可以變成沃土塔。</li>
+<li><strong>寫進日記</strong>：找到的塔都會畫進一張星圖。九種元素圍成一圈，每一團是一組元素的組合。</li>
+<li><strong>吃下去的本事</strong>：敵人身上的特性吃下去也會留著，變成史萊姆的能力；頭目被打倒以後，還可以把牠整隻吃掉。</li>
+</ul>
+<h2 id="守住小路或走出家門">守住小路，或走出家門</h2>
+<ul>
+<li><strong>塔防關卡</strong>：9 個區域、35 關，每區有一隻頭目</li>
+<li><strong>Roguelike</strong>：隨機的地圖路線，還有 10 級難度可以往上爬</li>
+<li><strong>四面守夜</strong>：敵人從四個方向一起來，撐過一夜又一夜，也有無盡模式</li>
+<li><strong>生存世界</strong>：一張 512 格的大地圖，有 9 種地形、遺跡和前哨站，目標是找到並淨化 9 顆元素核心</li>
+<li><strong>史萊姆的家</strong>：用元素方塊在浮空島上蓋一間小屋</li>
+<li><strong>關卡編輯器</strong>：在 3D 畫面裡直接畫地形、高低、斜坡和敵人走的路，畫完馬上試玩；做好的關卡可以當成模組分享到 Steam 工作坊</li>
+</ul>
+<p>鍵盤滑鼠、手把、觸控都能玩；同一台電腦最多 4 隻史萊姆黏在一起玩，介面有繁體中文與英文。</p>
+<h2 id="畫面">畫面</h2>
+<p><img alt="選擇進化分支" loading="lazy" decoding="async" width="1920" height="1080" src="/_astro/branch.AIPP_JAR_Z24oHII.webp">
+<em>往土塔裡加水的時候，圓形選單讓玩家選要長成哪一座塔。</em></p>
+<p><img alt="進化樹" loading="lazy" decoding="async" width="1920" height="1080" src="/_astro/tree.C0_fpqQq_1AhQHh.webp">
+<em>進化樹：九種元素圍成一圈，亮起來的點是已經找到的塔。</em></p>
+<p><img alt="生存世界" loading="lazy" decoding="async" width="1920" height="1080" src="/_astro/world.-WU25s44_ZD5icQ.webp">
+<em>生存世界的濕地：史萊姆吃了火元素，變成暖暖的橘色。右上是小地圖和追蹤中的任務。</em></p>
+<p><img alt="關卡編輯器" loading="lazy" decoding="async" width="1920" height="1080" src="/_astro/editor.DrQ6-5s0_Z1rMXJS.webp">
+<em>3D 關卡編輯器：用下面的工具畫水、把地面升高，再依序點出敵人要走的路。</em></p>
+<h2 id="上架時程">上架時程</h2>
+<p>目前的預定如下，之後可能會調整：</p>
+<ul>
+<li><strong>2027 年 2 月底</strong>：Steam 商店頁公開，可以先把史萊姆加進願望清單</li>
+<li><strong>2027 年 6 月 14～21 日</strong>：參加 Steam 新品節，推出免費試玩版</li>
+<li><strong>新品節之後</strong>：正式上架</li>
+</ul>
+<h2 id="開發方式">開發方式</h2>
+<p>我負責玩法設計、規劃與驗收：每一條規則、每一個要不要做的取捨由我決定，再實際玩過確認手感。程式碼主要由 Claude Code 撰寫。</p>
+<ul>
+<li>模擬層用 Unity ECS（Entities＋Burst），畫面由 Entities Graphics 直接渲染</li>
+<li>所有內容都是 JSON 內容包：塔、敵人、關卡、任務都在執行時從資料建立，不使用 prefab，也不手動編輯場景；官方內容和玩家做的模組用同一套格式</li>
+<li>塔的行為用效果元件組合，新的塔大多只要寫資料，不用改程式</li>
+<li>模型、特效、音效與音樂都由程式生成；介面用 UI Toolkit 以 C# 建立</li>
+<li>1,300 多個自動測試，加上一套「實走」流程：像玩家一樣用不同的輸入裝置、語言和螢幕比例操作遊戲，找出畫面溢出、按鍵提示不對等問題</li>
+</ul>
+  </article> <nav class="mt-12 flex justify-between border-t border-border pt-4 text-sm"> <a href="/projects" class="no-underline text-muted hover:bg-fg hover:text-bg"> ← 返回 </a> <a href="#" class="no-underline text-muted hover:bg-fg hover:text-bg"> ↑ 回到頂端 </a> </nav>  </main> <footer class="mt-auto border-t border-border"> <div class="mx-auto flex max-w-3xl flex-col gap-1 px-4 py-6 text-xs text-muted sm:flex-row sm:justify-between"> <span>© 2026 finch</span> <a href="/support" class="underline underline-offset-2 hover:bg-fg hover:text-bg">贊助</a> <span>built with Astro</span> </div> </footer> </body> </html>
